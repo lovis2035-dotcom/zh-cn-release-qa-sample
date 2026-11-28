@@ -1,0 +1,30 @@
+{
+  "en": {
+    "trial_title": "Try Pro for free for 7 days",
+    "trial_notice": "After your trial, renewal costs {total} per month. Cancel before renewal to avoid being charged.",
+    "preview_cta": "Review subscription terms",
+    "review_title": "Review Pro subscription terms",
+    "review_notice": "Review the plan details. Confirm below to start the trial.",
+    "confirm_cta": "Confirm and start trial",
+    "active_title": "Your trial is active",
+    "active_notice": "Keep Pro through the trial period, or cancel renewal now.",
+    "cancel_cta": "Cancel renewal",
+    "cancelled_title": "Renewal cancelled",
+    "cancelled_notice": "You won't be charged when the trial ends.",
+    "term": "per month after the trial"
+  },
+  "zh-CN": {
+    "trial_title": "免费试用 Pro 7 天",
+    "trial_notice": "试用结束后将按月续费。请在续费前取消以避免扣款。",
+    "preview_cta": "立即付款",
+    "review_title": "核对 Pro 订阅信息",
+    "review_notice": "请核对套餐信息。确认后开始试用。",
+    "confirm_cta": "确认并开始试用",
+    "active_title": "试用已开始",
+    "active_notice": "试用期内可继续使用 Pro，也可现在取消续费。",
+    "cancel_cta": "点击这里取消自动续费订阅",
+    "cancelled_title": "已取消自动续费",
+    "cancelled_notice": "试用结束时不会扣款。",
+    "term": "试用结束后按月计费"
+  }
+}

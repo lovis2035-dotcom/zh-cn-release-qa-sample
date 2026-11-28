@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Notes — demo checkout</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf1f8; color: #16233d; font: 15px/1.6 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+  main { width: min(100% - 28px, 470px); margin: 38px auto; background: white; padding: 26px; border: 1px solid #d6dfea; border-radius: 16px; }
+  header { color: #51617c; font-size: 13px; margin-bottom: 17px; }
+  header span { background: #edf1f8; padding: 2px 7px; border-radius: 5px; margin-left: 5px; }
+  h1 { font-size: 24px; line-height: 1.35; margin: 0 0 15px; }
+  p { margin: 0 0 18px; }
+  .price { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; background: #f1f5fc; border-radius: 8px; padding: 12px; margin-bottom: 18px; }
+  .price strong { font-size: 20px; }
+  button { max-width: 100%; font: inherit; border-radius: 7px; padding: 8px 12px; cursor: pointer; }
+  .primary { border: 1px solid #283da5; color: white; background: #344bc5; }
+  .secondary { border: 1px solid #b7c4df; color: #263c91; background: white; }
+  #actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 9px; }
+  #cancel { width: 118px; white-space: nowrap; text-align: center; }
+  #cancel span { display: block; overflow: hidden; text-overflow: ellipsis; }
+  [hidden] { display: none !important; }
+</style>
+<main>
+  <header>Northstar Notes <span>虚构演示</span></header>
+  <section id="screen" aria-live="polite">
+    <h1 id="title"></h1>
+    <div class="price"><strong>US$12</strong><span id="term"></span></div>
+    <p id="description"></p>
+    <div id="actions">
+      <button id="advance" class="primary" type="button"></button>
+      <button id="cancel" class="secondary" type="button" hidden><span id="cancel-label"></span></button>
+    </div>
+  </section>
+</main>
+<script>
+  window.configureDemo = (messages) => {
+    const field = (id) => document.getElementById(id);
+    const write = (id, text) => { field(id).textContent = text; };
+    const screen = field('screen');
+    screen.dataset.subscription = 'none';
+    const pages = {
+      trial: [messages.trial_title, messages.trial_notice.replace('{total}', 'US$12'), messages.preview_cta],
+      review: [messages.review_title, messages.review_notice, messages.confirm_cta],
+      active: [messages.active_title, messages.active_notice, ''],
+      cancelled: [messages.cancelled_title, messages.cancelled_notice, '']
+    };
+    function show(stage) {
+      const [title, description, advance] = pages[stage];
+      screen.dataset.stage = stage;
+      write('title', title);
+      write('description', description);
+      write('advance', advance);
+      write('term', messages.term);
+      write('cancel-label', messages.cancel_cta);
+      field('advance').hidden = !advance;
+      field('cancel').hidden = stage !== 'active';
+    }
+    field('advance').onclick = () => {
+      if (screen.dataset.stage === 'trial') {
+        show('review');
+      } else if (screen.dataset.stage === 'review') {
+        screen.dataset.subscription = 'active';
+        show('active');
+      }
+    };
+    field('cancel').onclick = () => {
+      screen.dataset.subscription = 'cancelled';
+      show('cancelled');
+    };
+    show('trial');
+  };
+</script>
+</html>

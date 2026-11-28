@@ -1,0 +1,41 @@
+{
+  "fixture": "Fictional product, no live payments",
+  "case": "before",
+  "browser": "145.0.7632.6",
+  "viewport": "375 x 600",
+  "flow": "trial > review > active > cancelled",
+  "findings": [
+    {
+      "id": "PLACEHOLDER",
+      "key": "trial_notice",
+      "expected": {
+        "{total}": 1
+      },
+      "actual": {}
+    },
+    {
+      "id": "RENEWAL_COPY",
+      "key": "trial_notice",
+      "screenshot": "01-trial.png"
+    },
+    {
+      "id": "CTA_ACTION_MISMATCH",
+      "key": "preview_cta",
+      "label": "立即付款",
+      "result": "Opens review; leaves subscription state unchanged.",
+      "screenshots": [
+        "01-trial.png",
+        "02-review.png"
+      ]
+    },
+    {
+      "id": "LABEL_CLIPPED",
+      "key": "cancel_cta",
+      "widths_px": {
+        "visible": 92,
+        "content": 180
+      },
+      "screenshot": "03-active.png"
+    }
+  ]
+}
